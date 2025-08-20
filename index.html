@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+    <!-- Navbar -->
+      <nav class="navbar">
+        <div class="navbar__container ">
+            <a href="/" id="navbar__logo">AVENGERS</a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="navbar__menu">
+                <li class="navbar__item">
+                    <a href="#" class="navbar__links">
+                        ROBERT<br>
+                        DOWNEY JR.
+                    </a>
+                </li>
+                 <li class="navbar__item">
+                    <a href="#" class="navbar__links">
+                        CHRIS<br>
+                        EVANS
+                    </a>
+                </li>
+                 <li class="navbar__item">
+                    <a href="#" class="navbar__links">
+                        CHRIS<br>
+                        HENSWORTH
+                    </a>
+                </li>
+                <li class="navbar__item">
+                    <a href="#" class="navbar__links">
+                        JEREMY<br>
+                        RENNER
+                    </a>
+                </li>
+</ul>
+</div>
+</nav>
+
+                <!-- Background video -->
+                 <div class="home container-fluid">
+                    <div class="home__container col-lg-12 col-md-12">
+                      <video autoplay muted loop id="bg-video" class=" col-lg-12 col-md-12" >
+    <source src="images/Recording 2025-08-20 022444.mp4" type="video/mp4"  class=" col-lg-12 col-md-12">
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="video-overlay"></div>
+   <div class="content">
+    <h1><span>For my </span>Marvel Fans</h1>
+    <p>Brief details about the avengers.</p>
+  </div>
+</div>
+ </div>
+
+ <div class="about container-fluid">
+    <div class="about__container col-lg-12 col-md-12">
+        <div class="scroll-container row col-lg-12 col-md-12">
+            
+            <div class="item col-lg-2 col-md-2">
+                <img src="images/IMG-20250819-WA0010.jpg" alt="">
+                <h1>Black Widow</h1>
+                <p>Black Widow (Natasha Romanoff) is a highly skilled spy and assassin in the Avengers.
+                </p>
+            </div>
+            <div class="item col-lg-2 col-md-2">
+                <img src="images/IMG-20250819-WA0011.jpg" alt="">
+                <h1>Black Panther</h1>
+                <p>Black Panther (T’Challa) is the king of Wakanda,
+                     a secretive and technologically advanced African nation.</p>
+            </div>
+            <div class="item col-lg-2 col-md-2">
+                <img src="images/IMG-20250819-WA0012.jpg" alt="">
+                <h1>Hulk</h1>
+                <p>
+                    Hulk (Dr. Bruce Banner) is a scientist who transforms into a 
+                    massive green powerhouse when angry or stressed due to gamma
+                     radiation exposure.
+                </p>
+            </div> <!-- Center one -->
+            <div class="item col-lg-2 col-md-2">
+                <img src="images/IMG-20250819-WA0013.jpg" alt="">
+                <h1>Captain America</h1>
+                <p>Captain America (Steve Rogers) is a World War II soldier who became 
+                    a superhero after receiving the Super Soldier Serum.</p>
+            </div>
+            <div class="item col-lg-2 col-md-2">
+                <img src="images/IMG-20250819-WA0014.jpg" alt="">
+                <h1>Iron Man</h1>
+                <p>Iron Man (Tony Stark) is a billionaire genius, inventor, and philanthropist who built 
+                    the Iron Man suit after being injured and captured.</p>
+            </div>
+
+           
+
+
+
+          
+
+            <div id="lightbox">
+              <span class="close">&times;</span>
+              <div id="lightbox-content"></div>
+            </div>
+            
+</div>
+    </div>
+ </div>
+
+ <footer class="container-fluid">
+    <div class="footer__container row col-lg-12 col-md-12">
+        <p class=" col-lg-3 col-md-3">E.J</p>
+        <p class=" col-lg-3 col-md-3">marvel2025</p>
+        <p class=" col-lg-3 col-md-3">copyright</p>
+    </div>
+ </footer>
+
+  
+  <script>
+    const menu = document.querySelector('#mobile-menu');
+    const menulinks = document.querySelector('.navbar__menu');
+
+    menu.addEventListener('click', function(){
+    menu.classList.toggle('is-active');
+    menulinks.classList.toggle('active');
+});
+
+
+
+    const items = document.querySelectorAll('.item');
+    window.addEventListener('scroll', () =>{
+        let middle = window.innerHeight / 2;
+
+        items.forEach(item =>{
+            let rect = item.getBoundingClientRect();
+            let itemMiddle = rect.top + rect.height/ 2;
+
+            if (Math.abs(middle - itemMiddle) < rect.height / 2) {
+      item.classList.add('active');   // highlight
+    } else {
+      item.classList.remove('active'); // fade others
+    }
+        });
+    });
+
+
+    const items2 = document.querySelectorAll('.item');
+const lightbox = document.getElementById('lightbox');
+const lightboxContent = document.getElementById('lightbox-content');
+const closeBtn = document.querySelector('#lightbox .close');
+
+// Open fullscreen when clicking an item
+items.forEach(item => {
+  item.addEventListener('click', () => {
+    lightbox.style.display = 'flex';
+    lightboxContent.innerHTML = item.innerHTML; // clone the content
+  });
+});
+
+// Close button
+closeBtn.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+
+// Close if clicking outside content
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
+    lightbox.style.display = 'none';
+  }
+});
+
+  </script>
+</body>
+</html>
